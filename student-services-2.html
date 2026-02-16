@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خدمات طلابية | Student Services</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1B4965;
+            --accent: #F0A500;
+            --accent-glow: #FFD166;
+            --dark: #0A1628;
+            --card-bg: rgba(255,255,255,0.04);
+            --card-border: rgba(255,255,255,0.08);
+            --text: #E8EDF3;
+            --text-muted: #8B9CB6;
+            --success: #22C55E;
+            --gradient-1: linear-gradient(135deg, #0A1628 0%, #1B4965 50%, #0F2A3D 100%);
+            --gradient-accent: linear-gradient(135deg, #F0A500, #FFD166);
+            --gradient-card: linear-gradient(160deg, rgba(27,73,101,0.3), rgba(10,22,40,0.6));
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            font-family: 'Cairo','Tajawal',sans-serif;
+            background: var(--dark);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        /* BG */
+        .bg-pattern {
+            position:fixed; top:0; left:0;
+            width:100%; height:100%; z-index:0;
+            background: var(--gradient-1);
+        }
+        .bg-pattern::before {
+            content:''; position:absolute;
+            top:-50%; left:-50%; width:200%; height:200%;
+            background:
+                radial-gradient(ellipse 600px 600px at 20% 30%, rgba(27,73,101,0.4) 0%, transparent 70%),
+                radial-gradient(ellipse 400px 400px at 80% 70%, rgba(240,165,0,0.08) 0%, transparent 70%);
+            animation: bgShift 20s ease-in-out infinite;
+        }
+        @keyframes bgShift {
+            0%,100%{transform:translate(0,0) rotate(0deg)}
+            33%{transform:translate(-2%,1%) rotate(1deg)}
+            66%{transform:translate(1%,-1%) rotate(-0.5deg)}
+        }
+        .particles{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+        .particle{position:absolute;width:3px;height:3px;background:rgba(240,165,0,0.3);border-radius:50%;animation:float linear infinite}
+        @keyframes float{0%{transform:translateY(100vh) scale(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-10vh) scale(1);opacity:0}}
+
+        .content-wrapper{position:relative;z-index:1}
+
+        /* NAV */
+        nav{position:fixed;top:0;right:0;left:0;z-index:100;padding:0 40px;height:70px;display:flex;align-items:center;justify-content:space-between;background:rgba(10,22,40,0.85);backdrop-filter:blur(20px);border-bottom:1px solid rgba(240,165,0,0.1);transition:all .3s}
+        nav.scrolled{background:rgba(10,22,40,0.95);box-shadow:0 4px 30px rgba(0,0,0,0.3)}
+        .nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+        .nav-logo .logo-icon{width:42px;height:42px;background:var(--gradient-accent);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--dark);font-weight:900;box-shadow:0 4px 15px rgba(240,165,0,0.3)}
+        .nav-logo span{font-size:20px;font-weight:800;color:var(--text);letter-spacing:-0.5px}
+        .nav-logo span em{font-style:normal;color:var(--accent)}
+        .nav-links{display:flex;gap:30px;list-style:none}
+        .nav-links a{color:var(--text-muted);text-decoration:none;font-size:15px;font-weight:500;transition:color .3s;position:relative}
+        .nav-links a:hover{color:var(--accent)}
+        .nav-links a::after{content:'';position:absolute;bottom:-4px;right:0;width:0;height:2px;background:var(--accent);transition:width .3s}
+        .nav-links a:hover::after{width:100%}
+        .nav-cta{background:var(--gradient-accent);color:var(--dark)!important;padding:10px 24px;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none;transition:all .3s;box-shadow:0 4px 15px rgba(240,165,0,0.2)}
+        .nav-cta:hover{transform:translateY(-2px);box-shadow:0 6px 25px rgba(240,165,0,0.4)}
+        .mobile-menu-btn{display:none;background:none;border:none;color:var(--text);font-size:24px;cursor:pointer}
+
+        /* HERO */
+        .hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 20px 80px}
+        .hero-content{max-width:800px}
+        .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(240,165,0,0.1);border:1px solid rgba(240,165,0,0.2);padding:8px 20px;border-radius:50px;font-size:14px;color:var(--accent);margin-bottom:30px;animation:fadeInUp .8s ease}
+        .hero-badge .pulse{width:8px;height:8px;background:var(--success);border-radius:50%;animation:pulse 2s infinite}
+        @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.5)}}
+        .hero h1{font-size:clamp(36px,6vw,64px);font-weight:900;line-height:1.2;margin-bottom:20px;animation:fadeInUp .8s ease .1s both}
+        .hero h1 .highlight{background:var(--gradient-accent);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .hero p{font-size:18px;color:var(--text-muted);max-width:600px;margin:0 auto 40px;animation:fadeInUp .8s ease .2s both}
+        .hero-buttons{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;animation:fadeInUp .8s ease .3s both}
+        .btn-primary{background:var(--gradient-accent);color:var(--dark);padding:14px 36px;border-radius:12px;font-weight:700;font-size:16px;text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:all .3s;border:none;cursor:pointer;font-family:inherit;box-shadow:0 4px 20px rgba(240,165,0,0.3)}
+        .btn-primary:hover{transform:translateY(-3px);box-shadow:0 8px 35px rgba(240,165,0,0.5)}
+        .btn-secondary{background:rgba(255,255,255,0.05);color:var(--text);padding:14px 36px;border-radius:12px;font-weight:600;font-size:16px;text-decoration:none;display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,0.1);transition:all .3s}
+        .btn-secondary:hover{background:rgba(255,255,255,0.1);border-color:var(--accent);transform:translateY(-2px)}
+        .hero-stats{display:flex;justify-content:center;gap:50px;margin-top:60px;animation:fadeInUp .8s ease .4s both}
+        .stat{text-align:center}
+        .stat-number{font-size:36px;font-weight:900;color:var(--accent)}
+        .stat-label{font-size:14px;color:var(--text-muted);margin-top:4px}
+        @keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+        /* SECTIONS */
+        section{padding:100px 20px}
+        .section-header{text-align:center;margin-bottom:60px}
+        .section-tag{display:inline-block;background:rgba(240,165,0,0.1);border:1px solid rgba(240,165,0,0.15);color:var(--accent);padding:6px 18px;border-radius:50px;font-size:13px;font-weight:600;letter-spacing:1px;margin-bottom:16px}
+        .section-header h2{font-size:clamp(28px,4vw,42px);font-weight:800;margin-bottom:16px}
+        .section-header p{color:var(--text-muted);font-size:17px;max-width:550px;margin:0 auto}
+
+        /* SERVICES */
+        .services-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}
+        .service-card{background:var(--gradient-card);border:1px solid var(--card-border);border-radius:20px;padding:32px 28px;transition:all .4s cubic-bezier(.25,.8,.25,1);position:relative;overflow:hidden;cursor:pointer}
+        .service-card::before{content:'';position:absolute;top:0;right:0;width:100%;height:3px;background:var(--gradient-accent);transform:scaleX(0);transform-origin:right;transition:transform .4s}
+        .service-card:hover::before{transform:scaleX(1)}
+        .service-card:hover{transform:translateY(-8px);border-color:rgba(240,165,0,0.2);box-shadow:0 20px 60px rgba(0,0,0,0.3),0 0 40px rgba(240,165,0,0.05)}
+
+        /* SVG Illustration area */
+        .card-illustration{width:100%;height:150px;border-radius:14px;margin-bottom:20px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+        .card-illustration .illust-bg{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0.15}
+        .card-illustration .illust-icon{position:relative;z-index:2;font-size:52px;opacity:0.9;transition:transform .4s}
+        .service-card:hover .illust-icon{transform:scale(1.15)}
+
+        .service-card h3{font-size:18px;font-weight:700;margin-bottom:10px;color:var(--text)}
+        .service-card p{font-size:14px;color:var(--text-muted);line-height:1.8}
+        .service-card .card-tag{display:inline-block;margin-top:16px;font-size:12px;font-weight:600;color:var(--accent);background:rgba(240,165,0,0.1);padding:4px 14px;border-radius:20px}
+
+        /* Illustration backgrounds */
+        .illust-research{background:linear-gradient(135deg,#1e3a5f,#2d5a87)}
+        .illust-reports{background:linear-gradient(135deg,#1a4731,#2d7a52)}
+        .illust-homework{background:linear-gradient(135deg,#4a1d6b,#7c3aed)}
+        .illust-quiz{background:linear-gradient(135deg,#7c2d12,#ea580c)}
+        .illust-grad{background:linear-gradient(135deg,#6b4c00,#d4a017)}
+        .illust-code{background:linear-gradient(135deg,#0d4a4a,#14b8a6)}
+        .illust-mobile{background:linear-gradient(135deg,#6b1d4a,#ec4899)}
+        .illust-articles{background:linear-gradient(135deg,#2d1b69,#6366f1)}
+        .illust-excel{background:linear-gradient(135deg,#14532d,#22c55e)}
+        .illust-ppt{background:linear-gradient(135deg,#7f1d1d,#ef4444)}
+        .illust-word{background:linear-gradient(135deg,#1e3a5f,#3b82f6)}
+        .illust-training{background:linear-gradient(135deg,#065f46,#10b981)}
+        .illust-science{background:linear-gradient(135deg,#0c4a6e,#0ea5e9)}
+        .illust-chatgpt{background:linear-gradient(135deg,#5c4200,#f59e0b)}
+
+        /* Decorative shapes inside illustrations */
+        .illust-shapes{position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden}
+        .illust-shapes .shape{position:absolute;border-radius:50%;opacity:0.1;background:white}
+        .illust-shapes .shape:nth-child(1){width:80px;height:80px;top:-20px;right:-20px;opacity:0.08}
+        .illust-shapes .shape:nth-child(2){width:60px;height:60px;bottom:-15px;left:-15px;opacity:0.06}
+        .illust-shapes .shape:nth-child(3){width:40px;height:40px;top:50%;left:50%;opacity:0.05}
+        .illust-shapes .line{position:absolute;height:1px;background:rgba(255,255,255,0.1);transform:rotate(-25deg)}
+        .illust-shapes .line:nth-child(4){width:120px;top:30px;right:10px}
+        .illust-shapes .line:nth-child(5){width:80px;bottom:25px;left:20px}
+
+        /* HOW IT WORKS */
+        .steps-container{max-width:900px;margin:0 auto;display:flex;justify-content:space-between;position:relative}
+        .steps-container::before{content:'';position:absolute;top:45px;right:80px;left:80px;height:2px;background:linear-gradient(to left,var(--accent),rgba(240,165,0,0.1))}
+        .step{text-align:center;flex:1;position:relative;z-index:1}
+        .step-num{width:70px;height:70px;border-radius:50%;background:var(--gradient-accent);color:var(--dark);font-size:28px;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;box-shadow:0 8px 30px rgba(240,165,0,0.3)}
+        .step h4{font-size:17px;font-weight:700;margin-bottom:8px}
+        .step p{font-size:14px;color:var(--text-muted);max-width:180px;margin:0 auto}
+
+        /* PAYMENT */
+        .payment-section{background:rgba(27,73,101,0.15);border-top:1px solid rgba(255,255,255,0.05);border-bottom:1px solid rgba(255,255,255,0.05)}
+        .payment-cards{max-width:700px;margin:0 auto;display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+        .payment-card{background:var(--gradient-card);border:1px solid var(--card-border);border-radius:20px;padding:30px;text-align:center;transition:all .3s}
+        .payment-card:hover{transform:translateY(-4px);border-color:rgba(240,165,0,0.2);box-shadow:0 12px 40px rgba(0,0,0,0.2)}
+        .payment-logo{height:80px;margin-bottom:16px;border-radius:12px;object-fit:contain}
+        .payment-card h4{font-size:18px;font-weight:700;margin-bottom:6px}
+        .payment-card p{font-size:14px;color:var(--text-muted)}
+
+        /* GUARANTEES */
+        .guarantee-grid{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+        .guarantee-card{text-align:center;padding:30px 20px;background:var(--gradient-card);border:1px solid var(--card-border);border-radius:16px}
+        .guarantee-card .g-icon{width:56px;height:56px;border-radius:16px;background:rgba(240,165,0,0.1);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:24px;color:var(--accent)}
+        .guarantee-card h4{font-size:16px;font-weight:700;margin-bottom:8px}
+        .guarantee-card p{font-size:13px;color:var(--text-muted)}
+
+        /* CTA */
+        .cta-section{text-align:center;padding:80px 20px}
+        .cta-box{max-width:700px;margin:0 auto;background:linear-gradient(160deg,rgba(240,165,0,0.08),rgba(27,73,101,0.3));border:1px solid rgba(240,165,0,0.15);border-radius:24px;padding:60px 40px}
+        .cta-box h2{font-size:32px;font-weight:800;margin-bottom:16px}
+        .cta-box p{color:var(--text-muted);margin-bottom:30px;font-size:16px}
+
+        /* FOOTER */
+        footer{padding:60px 20px 30px;text-align:center;border-top:1px solid rgba(255,255,255,0.05)}
+        .footer-logo{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:20px}
+        .footer-logo .logo-icon{width:36px;height:36px;background:var(--gradient-accent);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--dark);font-weight:900}
+        .footer-logo span{font-size:18px;font-weight:700}
+        .footer-links{display:flex;justify-content:center;gap:24px;margin-bottom:20px}
+        .footer-links a{color:var(--text-muted);text-decoration:none;font-size:14px;transition:color .3s}
+        .footer-links a:hover{color:var(--accent)}
+        .footer-copy{font-size:13px;color:var(--text-muted);opacity:.7}
+
+        /* WHATSAPP */
+        .whatsapp-fab{position:fixed;bottom:30px;left:30px;z-index:999;width:60px;height:60px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:30px;text-decoration:none;box-shadow:0 6px 25px rgba(37,211,102,0.4);transition:all .3s;animation:fabPulse 3s infinite}
+        .whatsapp-fab:hover{transform:scale(1.12);box-shadow:0 8px 35px rgba(37,211,102,0.6)}
+        @keyframes fabPulse{0%,100%{box-shadow:0 6px 25px rgba(37,211,102,0.4)}50%{box-shadow:0 6px 25px rgba(37,211,102,0.4),0 0 0 12px rgba(37,211,102,0.1)}}
+        .whatsapp-fab .fab-tooltip{position:absolute;left:70px;background:#25D366;color:white;padding:8px 16px;border-radius:10px;font-size:13px;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;transition:all .3s;font-family:'Cairo',sans-serif}
+        .whatsapp-fab:hover .fab-tooltip{opacity:1;left:75px}
+
+        /* REVEAL */
+        .reveal{opacity:0;transform:translateY(40px);transition:all .7s cubic-bezier(.25,.8,.25,1)}
+        .reveal.visible{opacity:1;transform:translateY(0)}
+
+        /* MOBILE NAV */
+        .mobile-nav{display:none;position:fixed;top:70px;right:0;left:0;background:rgba(10,22,40,0.98);backdrop-filter:blur(20px);padding:20px;z-index:99;border-bottom:1px solid rgba(240,165,0,0.1)}
+        .mobile-nav.show{display:block}
+        .mobile-nav a{display:block;color:var(--text);text-decoration:none;padding:14px 0;font-size:16px;font-weight:600;border-bottom:1px solid rgba(255,255,255,0.05)}
+
+        @media(max-width:768px){
+            nav{padding:0 20px}
+            .nav-links,.nav-cta{display:none}
+            .mobile-menu-btn{display:block}
+            .hero-stats{gap:20px;flex-wrap:wrap}
+            .stat-number{font-size:28px}
+            .services-grid{grid-template-columns:1fr;padding:0 10px}
+            .steps-container{flex-direction:column;gap:30px}
+            .steps-container::before{display:none}
+            .payment-cards{grid-template-columns:1fr}
+            .guarantee-grid{grid-template-columns:1fr}
+            .whatsapp-fab{bottom:20px;left:20px;width:54px;height:54px;font-size:26px}
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-pattern"></div>
+<div class="particles" id="particles"></div>
+
+<div class="content-wrapper">
+
+    <!-- NAV -->
+    <nav id="navbar">
+        <a href="#" class="nav-logo">
+            <div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>
+            <span>خدمات <em>طلابية</em></span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#services">الخدمات</a></li>
+            <li><a href="#how">كيف نعمل</a></li>
+            <li><a href="#why">لماذا نحن</a></li>
+            <li><a href="#payment">طرق الدفع</a></li>
+        </ul>
+        <a href="https://wa.me/970597850956" class="nav-cta" target="_blank"><i class="fab fa-whatsapp"></i> تواصل معنا</a>
+        <button class="mobile-menu-btn" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
+    </nav>
+
+    <div class="mobile-nav" id="mobileNav">
+        <a href="#services" onclick="toggleMenu()">الخدمات</a>
+        <a href="#how" onclick="toggleMenu()">كيف نعمل</a>
+        <a href="#why" onclick="toggleMenu()">لماذا نحن</a>
+        <a href="#payment" onclick="toggleMenu()">طرق الدفع</a>
+        <a href="https://wa.me/970597850956" target="_blank" style="color:#25D366"><i class="fab fa-whatsapp"></i> تواصل واتساب</a>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge"><span class="pulse"></span> متاح الآن — نخدمك على مدار الساعة</div>
+            <h1>شريكك الأكاديمي<br>نحو <span class="highlight">التفوق والنجاح</span></h1>
+            <p>نقدم خدمات أكاديمية وبرمجية شاملة لطلاب الجامعات — أبحاث، مشاريع تخرج، تطبيقات، واجبات، وأكثر. جودة عالية وتسليم في الوقت المحدد.</p>
+            <div class="hero-buttons">
+                <a href="https://wa.me/970597850956" class="btn-primary" target="_blank"><i class="fab fa-whatsapp"></i> اطلب خدمتك الآن</a>
+                <a href="#services" class="btn-secondary"><i class="fas fa-th-large"></i> تصفح الخدمات</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat"><div class="stat-number" data-count="500">0+</div><div class="stat-label">مشروع منجز</div></div>
+                <div class="stat"><div class="stat-number" data-count="300">0+</div><div class="stat-label">طالب راضٍ</div></div>
+                <div class="stat"><div class="stat-number" data-count="14">0+</div><div class="stat-label">خدمة متنوعة</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+        <div class="section-header reveal">
+            <span class="section-tag">خدماتنا</span>
+            <h2>كل ما يحتاجه الطالب الجامعي</h2>
+            <p>نوفر لك مجموعة شاملة من الخدمات الأكاديمية والتقنية بأعلى جودة</p>
+        </div>
+        <div class="services-grid">
+
+            <!-- 1: بحوث ومشاريع -->
+            <div class="service-card reveal">
+                <div class="card-illustration illust-research">
+                    <div class="illust-shapes"><div class="shape"></div><div class="shape"></div><div class="shape"></div><div class="line"></div><div class="line"></div></div>
+                    <svg class="illust-icon" width="80" height="80" viewBox="0 0 80 80" fill="none">
+                        <rect x="18" y="12" width="38" height="50" rx="4" fill="rgba(255,255,255,0.9)" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+                        <rect x="24" y="22" width="26" height="3" rx="1.5" fill="#3B82F6" opacity="0.8"/>
+                        <rect x="24" y="29" width="20" height="2" rx="1" fill="#94A3B8" opacity="0.6"/>
+                        <rect x="24" y="34" width="22" height="2" rx="1" fill="#94A3B8" opacity="0.6"/>
+                        <rect x="24" y="39" width="18" height="2" rx="1" fill="#94A3B8" opacity="0.6"/>
+                        <rect x="24" y="44" width="24" height="2" rx="1" fill="#94A3B8" opacity="0.6"/>
+                        <circle cx="55" cy="52" r="12" fill="#F0A500" opacity="0.9"/>
+                        <path d="M52 52L55 55L59 49" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h3>إعداد بحوث ومشاريع</h3>
+                <p>إعداد بحوث علمية ومشاريع أكاديمية متكاملة بتوثيق ومراجع موثوقة حسب معايير الجامعة.</p>
+                <span class="card-tag">⭐ الأكثر طلباً</span>
+            </div>
+
+            <!-- 2: تقارير وتكاليف -->
+            <div class="service-card reveal">
+                <div class="card-illustration illust-reports">
+                    <div class="illust-shapes"><div class="shape"></div><div class="shape"></div><div class="shape"></div><div class="line"></div><div class="line"></div></div>
+                    <svg class="illust-icon" width="80" height="80" viewBox="0 0 80 80" fill="none">
+                        <rect x="15" y="15" width="34" height="45" rx="3" fill="rgba(255,255,255,0.85)"/>
+                        <rect x="20" y="23" width="24" height="2.5" rx="1" fill="#22C55E" opacity="0.8"/>
+                        <rect x="20" y="29" width="18" height="2" rx="1" fill="#94A3B8" opacity="0.5"/>
+                        <rect x="20" y="34" width="20" height="2" rx="1" fill="#94A3B8" opacity="0.5"/>
+                        <rect x="20" y="39" width="15" height="2" rx="1" fill="#94A3B8" opacity="0.5"/>
+                        <rect x="38" y="20" width="28" height="38" rx="3" fill="rgba(255,255,255,0.75)" transform="rotate(5 38 20)"/>
+                        <rect x="55" y="44" width="8" height="16" rx="1" fill="#22C55E" opacity="0.7"/>
+                        <rect x="45" y="48" width="8" height="12" rx="1" fill="#F0A500" opacity="0.7"/>
+                    </svg>
+                </div>
+                <h3>إعداد تقارير وتكاليف</h3>
+                <p>كتابة تقارير مهنية وأكاديمية مع حساب التكاليف بدقة وتنسيق احترافي.</p>
+                <span class="card-tag">📋 تنسيق متميز</span>
+            </div>
+
+            <!-- 3: أنشطة وواجبات -->
+            <div class="service-card reveal">
+                <div class="card-illustration illust-homework">
+                    <div class="illust-shapes"><div class="shape"></div><div class="shape"></div><div class="shape"></div><div class="line"></div><div class="line"></div></div>
+                    <svg class="illust-icon" width="80" height="80" viewBox="0 0 80 80" fill="none">
+                        <rect x="16" y="14" width="42" height="50" rx="4" fill="rgba(255,255,255,0.85)"/>
+                        <circle cx="26" cy="28" r="4" fill="#A855F7" opacity="0.8"/>
+                        <path d="M24 28L26 30L29 26" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+                        <rect x="34" y="26" width="18" height="2.5" rx="1" fill="#94A3B8" opacity="0.6"/>
+                        <circle cx="26" cy="38" r="4" fill="#A855F7" opacity="0.8"/>
+                        <path d="M24 38L26 40L29 36" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+                        <rect x="34" y="36" width="18" height="2.5" rx="1" fill="#94A3B8" opacity="0.6"/>
+                        <circle cx="26" cy="48" r="4" fill="#F0A500" opacity="0.8"/>
+                        <rect x="34" y="46" width="14" height="2.5" rx="1" fill="#94A3B8" opacity="0.6"/>
+                        <path d="M58 18L64 12" stroke="rgba(255,255,255,0.7)" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M56 20L64 12L67 15L59 23Z" fill="#F0A500" opacity="0.9"/>
+                    </svg>
+                </div>
+                <h3>حل أنشطة وواجبات</h3>
+                <p>حل جميع أنواع الأنشطة والواجبات الجامعية بمختلف التخصصات بشكل دقيق ومميز.</p>
+                <span class="card-tag">✅ تسليم سريع</span>
+            </div>
+
+            <!-- 4: اختبارات وكويزات -->
+            <div class="service-card reveal">
+                <div class="card-illustration illust-quiz">
+                    <div class="illust-shapes"><div class="shape"></div><div class="shape"></div><div class="shape"></div><div class="line"></div><div class="line"></div></div>
+                    <svg class="illust-icon" width="80" height="80" viewBox="0 0 80 80" fill="none">
+                        <rect x="14" y="16" width="46" height="44" rx="6" fill="rgba(255,255,255,0.85)"/>
+                        <circle cx="28" cy="32" r="6" fill="#EA580C" opacity="0.2" stroke="#EA580C" stroke-width="1.5"/>
+                        <text x="28" y="35" text-anchor="middle" fill="#EA580C" font-size="9" font-weight="bold">A</text>
+                        <circle cx="46" cy="32" r="6" fill="#22C55E" opacity="0.2" stroke="#22C55E" stroke-width="1.5"/>
+                        <text x="46" y="35" text-anchor="middle" fill="#22C55E" font-size="9" font-weight="bold">B</text>
+                        <circle cx="28" cy="48" r="6" fill="#3B82F6" opacity="0.2" stroke="#3B82F6" stroke-width="1.5"/>
+                        <text x="28" y="51" text-anchor="middle" fill="#3B82F6" font-size="9" font-weight="bold">C</text>
+                        <circle cx="46" cy="48" r="6" fill="#F0A500" opacity="0.2" stroke="#F0A500" stroke-width="1.5"/>
+                        <text x="46" y="51" text-anchor="middle" fill="#F0A500" font-size="9" font-weight="bold">D</text>
+                        <circle cx="46" cy="32" r="6" fill="#22C55E" opacity="0.3"/>
+                        <path d="M43.5 32L45.5 34L49 30" stroke="#22C55E" stroke-width="2" stroke-linecap="round"/>
+                        <rect x="20" y="20" width="26" height="3" rx="1.5" fill="#EA580C" opacity="0.7"/>
+                        <circle cx="60" cy="20" r="10" fill="#F0A500" opacity="0.9"/>
+                        <text x="60" y="24" text-anchor="middle" fill="white" font-size="10" font-weight="bold">100</text>
+                    </svg>
+                </div>
+                <h3>حل اختبارات وكويزات</h3>
+                <p>مساعدة في حل الاختبارات والكويزات الإلكترونية بدقة عالية وسرعة في التسليم.</p>
+                <span class="card-tag">⏱️ سرعة فائقة</span>
+            </div>
+
+            <!-- 5: مشاريع تخرج -->
+            <div class="service-card reveal">
+                <div class="card-illustration illust-grad">
+                    <div class="illust-shapes"><div class="shape"></div><div class="shape"></div><div class="shape"></div><div class="line"></div><div class="line"></div></div>
+                    <svg class="illust-icon" width="80" height="80" viewBox="0 0 80 80" fill="none">
+                        <path d="M40 18L12 32L40 46L68 32Z" fill="rgba(255,255,255,0.9)"/>
+                        <path d="M40 46L12 32V48L40 62L68 48V32L40 46Z" fill="rgba(255,255,255,0.6)"/>
+                        <rect x="62" y="30" width="4" height="28" rx="2" fill="#F0A500" opacity="0.9"/>
+                        <circle cx="64" cy="60" r="5" fill="#F0A500" opacity="0.8"/>
+                        <circle cx="40" cy="32" r="6" fill="#F0A500" opacity="0.9"/>
+                        <path d="M37 32L39.5 34.5L43.5 29.5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h3>عمل مشاريع تخرج</h3>
+                <p>تنفيذ مشاريع تخرج متكاملة من الفكرة حتى التسليم النهائي والعرض التقديمي.</p>
+                <span class="card-tag">🎓 مشاريع متكاملة</span>
+            </div>
+
+            <!-- 6: مشاريع برمجية -->
+            <div class="service-card reveal">
+                <div class="card-illustration illust-code">
+                    <div class="illust-shapes"><div class="shape"></div><div class="shape"></div><div class="shape"></div><div class="line"></div><div class="line"></div></div>
+                    <svg class="illust-icon" width="80" height="80" viewBox="0 0 80 80" fill="none">
+                        <rect x="10" y="16" width="54" height="40" rx="5" fill="rgba(255,255,255,0.85)"/>
+                        <rect x="10" y="16" width="54" height="8" rx="5" fill="rgba(20,184,166,0.3)"/>
+                        <circle cx="17" cy="20" r="2" fill="#EF4444" opacity="0.8"/>
+                        <circle cx="23" cy="20" r="2" fill="#F0A500" opacity="0.8"/>
+                        <circle cx="29" cy="20" r="2" fill="#22C55E" opacity="0.8"/>
+                        <text x="18" y="34" fill="#14B8A6" font-size="8" font-family="monospace" opacity="0.8">&lt;div&gt;</text>
+                        <text x="22" y="42" fill="#F0A500" font-size="7" font-family="monospace" opacity="0.7">class=</text>
+                        <text x="18" y="50" fill="#14B8A6" font-size="8" font-family="monospace" opacity="0.8">&lt;/div&gt;</text>
+                        <rect x="28" y="58" width="18" height="4" rx="2" fill="rgba(255,255,255,0.4)"/>
+                    </svg>
+                </div>
+                <h3>مشاريع برمجية</h3>
+                <p>تطوير مشاريع برمجية بمختلف اللغات — PHP, Python, Java, JavaScript, C++ وغيرها.</p>
+                <span class="card-tag">💻 جميع اللغات</span>
+            </div>
+
+            <!-- 7: تطبيقات موبايل -->
+            <div class="service-card reveal">
+                <div class="card-illustration illust-mobile">
+                    <div class="illust-shapes"><div class="shape"></div><div class="shape"></div><div class="shape"></div><div class="line"></div><div class="line"></div></div>
+                    <svg class="illust-icon" width="80" height="80" viewBox="0 0 80 80" fill="none">
+                        <rect x="24" y="8" width="28" height="54" rx="6" fill="rgba(255,255,255,0.85)" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+                        <rect x="27" y="16" width="22" height="36" rx="2" fill="#EC4899" opacity="0.15"/>
+                        <circle cx="38" cy="58" r="2.5" fill="#EC4899" opacity="0.5"/>
+                        <rect x="30" y="20" width="16" height="8" rx="2" fill="#EC4899" opacity="0.3"/>
+                        <rect x="30" y="31" width="7" height="7" rx="2" fill="#F0A500" opacity="0.5"/>
+                        <rect x="39" y="31" width="7" height="7" rx="2" fill="#3B82F6" opacity="0.5"/>
+                        <rect x="30" y="40" width="7" height="7" rx="2" fill="#22C55E" opacity="0.5"/>
+                        <rect x="39" y="40" width="7" height="7" rx="2" fill="#A855F7" opacity="0.5"/>
+                        <circle cx="56" cy="22" r="10" fill="#F0A500" opacity="0.9"/>
+                        <path d="M52 22L55 25L60 19" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h3>تطبيقات موبايل</h3>
+                <p>تصميم وتطوير تطبيقات موبايل لأنظمة Android و iOS بواجهات احترافية.</p>
+                <span class="card-tag">📱 Android & iOS</span>
+            </div>
+
+            <!-- 8: مقالات علمية -->
+            <div class="service-card reveal">
+                <div class="card-illustration illust-articles">
+                    <div class="illust-shapes"><div class="shape"></div><div class="shape"></div><div class="shape"></div><div class="line"></div><div class="line"></div></div>
+                    <svg class="illust-icon" width="80" height="80" viewBox="0 0 80 80" fill="none">
+                        <rect x="12" y="14" width="36" height="48" rx="3" fill="rgba(255,255,255,0.85)"/>
+                        <rect x="17" y="20" width="26" height="4" rx="2" fill="#6366F1" opacity="0.7"/>
+                        <rect x="17" y="28" width="22" height="2" rx="1" fill="#94A3B8" opacity="0.5"/>
+                        <rect x="17" y="33" width="24" height="2" rx="1" fill="#94A3B8" opacity="0.5"/>
+                        <rect x="17" y="38" width="18" height="2" rx="1" fill="#94A3B8" opacity="0.5"/>
+                        <rect x="17" y="43" width="20" height="2" rx="1" fill="#94A3B8" opacity="0.5"/>
+                        <rect x="17" y="48" width="16" height="2" rx="1" fill="#94A3B8" opacity="0.5"/>
+                        <rect x="17" y="53" width="22" height="2" rx="1" fill="#94A3B8" opacity="0.5"/>
+                        <rect x="44" y="22" width="22" height="30" rx="3" fill="rgba(255,255,255,0.7)"/>
+                        <circle cx="55" cy="32" r="6" fill="#F0A500" opacity="0.3"/>
+                        <path d="M52 32L54.5 34.5L58 30" stroke="#F0A500" stroke-width="2" stroke-linecap="round"/>
+                        <rect x="48" y="42" width="14" height="2" rx="1" fill="#94A3B8" opacity="0.5"/>
+                        <rect x="48" y="47" width="10" height="2" rx="1" fill="#94A3B8" opacity="0.5"/>
+                    </svg>
+                </div>
+                <h3>كتابة مقالات علمية</h3>
+                <p>كتابة مقالات علمية ومراجعات أدبية بأسلوب أكاديمي رصين وتوثيق صحيح.</p>
+                <span class="card-tag">📝 أسلوب أكاديمي</span>
+            </div>
+
+            <!-- 9: إكسل -->
+            <div class="service-card reveal">
+                <div class="card-illustration illust-excel">
+                    <div class="illust-shapes"><div class="shape"></div><div class="shape"></div><div class="shape"></div><div class="line"></div><div class="line"></div></div>
+                    <svg class="illust-icon" width="80" height="80" viewBox="0 0 80 80" fill="none">
+                        <rect x="12" y="14" width="50" height="46" rx="4" fill="rgba(255,255,255,0.85)"/>
+                        <rect x="12" y="14" width="50" height="10" rx="4" fill="#22C55E" opacity="0.3"/>
+                        <line x1="28" y1="24" x2="28" y2="60" stroke="#22C55E" stroke-width="0.5" opacity="0.3"/>
+                        <line x1="44" y1="24" x2="44" y2="60" stroke="#22C55E" stroke-width="0.5" opacity="0.3"/>
+                        <line x1="12" y1="34" x2="62" y2="34" stroke="#22C55E" stroke-width="0.5" opacity="0.3"/>
+                        <line x1="12" y1="44" x2="62" y2="44" stroke="#22C55E" stroke-width="0.5" opacity="0.3"/>
+                        <line x1="12" y1="54" x2="62" y2="54" stroke="#22C55E" stroke-width="0.5" opacity="0.3"/>
+                        <text x="20" y="20" fill="white" font-size="7" font-weight="bold">A</text>
+                        <text x="35" y="20" fill="white" font-size="7" font-weight="bold">B</text>
+                        <text x="51" y="20" fill="white" font-size="7" font-weight="bold">C</text>
+                        <rect x="14" y="36" width="12" height="6" rx="1" fill="#22C55E" opacity="0.2"/>
+                        <rect x="30" y="36" width="12" height="6" rx="1" fill="#F0A500" opacity="0.2"/>
+                        <rect x="46" y="36" width="12" height="6" rx="1" fill="#3B82F6" opacity="0.2"/>
+                        <rect x="50" y="46" width="6" height="12" rx="1" fill="#22C55E" opacity="0.6"/>
+                        <rect x="42" y="50" width="6" height="8" rx="1" fill="#F0A500" opacity="0.6"/>
+                        <rect x="34" y="48" width="6" height="10" rx="1" fill="#3B82F6" opacity="0.6"/>
+                    </svg>
+                </div>
+                <h3>إعداد ملفات Excel</h3>
+                <p>إعداد جداول بيانات Excel متقدمة مع معادلات ورسوم بيانية وتحليلات إحصائية.</p>
+                <span class="card-tag">📊 تحليلات متقدمة</span>
+            </div>
+
+            <!-- 10: بوربوينت -->
+            <div class="service-card reveal">
+                <div class="card-illustration illust-ppt">
+                    <div class="illust-shapes"><div class="shape"></div><div class="shape"></div><div class="shape"></div><div class="line"></div><div class="line"></div></div>
+                    <svg class="illust-icon" width="80" height="80" viewBox="0 0 80 80" fill="none">
+                        <rect x="10" y="16" width="54" height="38" rx="4" fill="rgba(255,255,255,0.85)"/>
+                        <rect x="14" y="20" width="20" height="3" rx="1.5" fill="#EF4444" opacity="0.7"/>
+                        <rect x="14" y="26" width="30" height="2" rx="1" fill="#94A3B8" opacity="0.4"/>
+                        <rect x="14" y="31" width="26" height="2" rx="1" fill="#94A3B8" opacity="0.4"/>
+                        <circle cx="52" cy="36" r="12" fill="#EF4444" opacity="0.15" stroke="#EF4444" stroke-width="1" opacity="0.3"/>
+                        <path d="M52 28V36H60" stroke="#EF4444" stroke-width="2" stroke-linecap="round" fill="none"/>
+                        <path d="M52 36L46 44" stroke="#F0A500" stroke-width="2" stroke-linecap="round"/>
+                        <rect x="20" y="56" width="34" height="6" rx="3" fill="rgba(255,255,255,0.3)"/>
+                        <circle cx="24" cy="42" r="3" fill="#EF4444" opacity="0.3"/>
+                        <circle cx="32" cy="42" r="3" fill="#F0A500" opacity="0.3"/>
+                        <circle cx="40" cy="42" r="3" fill="#3B82F6" opacity="0.3"/>
+                    </svg>
+                </div>
+                <h3>عروض تقديمية PowerPoint</h3>
+                <p>تصميم عروض تقديمية احترافية وجذابة مع رسومات وأنيميشن مميزة.</p>
+                <span class="card-tag">🎨 تصاميم إبداعية</span>
+            </div>
+
+            <!-- 11: وورد -->
+            <div class="service-card reveal">
+                <div class="card-illustration illust-word">
+                    <div class="illust-shapes"><div class="shape"></div><div class="shape"></div><div class="shape"></div><div class="line"></div><div class="line"></div></div>
+                    <svg class="illust-icon" width="80" height="80" viewBox="0 0 80 80" fill="none">
+                        <rect x="16" y="10" width="42" height="54" rx="4" fill="rgba(255,255,255,0.85)"/>
+                        <rect x="22" y="18" width="30" height="5" rx="2" fill="#3B82F6" opacity="0.7"/>
+                        <rect x="22" y="27" width="26" height="2" rx="1" fill="#94A3B8" opacity="0.5"/>
+                        <rect x="22" y="32" width="28" height="2" rx="1" fill="#94A3B8" opacity="0.5"/>
+                        <rect x="22" y="37" width="22" height="2" rx="1" fill="#94A3B8" opacity="0.5"/>
+                        <rect x="22" y="42" width="24" height="2" rx="1" fill="#94A3B8" opacity="0.5"/>
+                        <rect x="22" y="47" width="20" height="2" rx="1" fill="#94A3B8" opacity="0.5"/>
+                        <rect x="22" y="52" width="26" height="2" rx="1" fill="#94A3B8" opacity="0.5"/>
+                        <rect x="22" y="57" width="18" height="2" rx="1" fill="#94A3B8" opacity="0.5"/>
+                        <rect x="50" y="4" width="22" height="22" rx="4" fill="#3B82F6" opacity="0.9"/>
+                        <text x="61" y="19" text-anchor="middle" fill="white" font-size="14" font-weight="bold">W</text>
+                    </svg>
+                </div>
+                <h3>إعداد ملفات Word</h3>
+                <p>تنسيق وإعداد ملفات Word احترافية مع فهرس وتنسيق أكاديمي معتمد.</p>
+                <span class="card-tag">📄 تنسيق احترافي</span>
+            </div>
+
+            <!-- 12: تدريبات عملية -->
+            <div class="service-card reveal">
+                <div class="card-illustration illust-training">
+                    <div class="illust-shapes"><div class="shape"></div><div class="shape"></div><div class="shape"></div><div class="line"></div><div class="line"></div></div>
+                    <svg class="illust-icon" width="80" height="80" viewBox="0 0 80 80" fill="none">
+                        <rect x="14" y="22" width="46" height="32" rx="4" fill="rgba(255,255,255,0.85)"/>
+                        <rect x="14" y="22" width="46" height="8" rx="4" fill="#10B981" opacity="0.3"/>
+                        <rect x="30" y="54" width="14" height="4" rx="1" fill="rgba(255,255,255,0.5)"/>
+                        <rect x="24" y="58" width="26" height="3" rx="1.5" fill="rgba(255,255,255,0.4)"/>
+                        <circle cx="22" cy="26" r="1.5" fill="white" opacity="0.6"/>
+                        <circle cx="27" cy="26" r="1.5" fill="white" opacity="0.6"/>
+                        <circle cx="32" cy="26" r="1.5" fill="white" opacity="0.6"/>
+                        <rect x="20" y="34" width="12" height="14" rx="2" fill="#10B981" opacity="0.2"/>
+                        <path d="M24 44L26 41L29 44L32 38" stroke="#10B981" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+                        <rect x="36" y="34" width="18" height="2" rx="1" fill="#94A3B8" opacity="0.5"/>
+                        <rect x="36" y="39" width="14" height="2" rx="1" fill="#94A3B8" opacity="0.5"/>
+                        <rect x="36" y="44" width="16" height="2" rx="1" fill="#94A3B8" opacity="0.5"/>
+                        <circle cx="60" cy="18" r="9" fill="#F0A500" opacity="0.9"/>
+                        <path d="M57 18L59.5 20.5L63.5 15.5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h3>تدريبات عملية وتقارير</h3>
+                <p>إعداد تقارير التدريب العملي والميداني بشكل مهني ومنظم حسب متطلبات الجامعة.</p>
+                <span class="card-tag">🏢 تقارير ميدانية</span>
+            </div>
+
+            <!-- 13: أبحاث علمية -->
+            <div class="service-card reveal">
+                <div class="card-illustration illust-science">
+                    <div class="illust-shapes"><div class="shape"></div><div class="shape"></div><div class="shape"></div><div class="line"></div><div class="line"></div></div>
+                    <svg class="illust-icon" width="80" height="80" viewBox="0 0 80 80" fill="none">
+                        <path d="M32 16V38L18 58C16 61 18 65 22 65H52C56 65 58 61 56 58L42 38V16" stroke="rgba(255,255,255,0.8)" stroke-width="2.5" fill="rgba(255,255,255,0.1)"/>
+                        <rect x="30" y="12" width="14" height="6" rx="2" fill="rgba(255,255,255,0.7)"/>
+                        <ellipse cx="37" cy="52" rx="12" ry="6" fill="#0EA5E9" opacity="0.4"/>
+                        <circle cx="33" cy="50" r="3" fill="#F0A500" opacity="0.7"/>
+                        <circle cx="41" cy="48" r="2" fill="#22C55E" opacity="0.7"/>
+                        <circle cx="37" cy="55" r="2.5" fill="#A855F7" opacity="0.7"/>
+                        <circle cx="56" cy="20" r="8" fill="#0EA5E9" opacity="0.15" stroke="#0EA5E9" stroke-width="1"/>
+                        <circle cx="56" cy="20" r="2" fill="#0EA5E9" opacity="0.6"/>
+                        <circle cx="62" cy="18" r="1.5" fill="#F0A500" opacity="0.6"/>
+                        <line x1="56" y1="20" x2="62" y2="18" stroke="#0EA5E9" stroke-width="0.8" opacity="0.5"/>
+                    </svg>
+                </div>
+                <h3>أبحاث علمية</h3>
+                <p>إجراء أبحاث علمية شاملة مع منهجية بحثية صحيحة وتحليل نتائج دقيق.</p>
+                <span class="card-tag">🔬 منهجية علمية</span>
+            </div>
+
+            <!-- 14: ChatGPT -->
+            <div class="service-card reveal">
+                <div class="card-illustration illust-chatgpt">
+                    <div class="illust-shapes"><div class="shape"></div><div class="shape"></div><div class="shape"></div><div class="line"></div><div class="line"></div></div>
+                    <svg class="illust-icon" width="80" height="80" viewBox="0 0 80 80" fill="none">
+                        <rect x="12" y="14" width="50" height="44" rx="8" fill="rgba(255,255,255,0.85)"/>
+                        <rect x="18" y="22" width="28" height="8" rx="4" fill="#F59E0B" opacity="0.15"/>
+                        <circle cx="24" cy="26" r="3" fill="#F59E0B" opacity="0.5"/>
+                        <rect x="30" y="24" width="12" height="2" rx="1" fill="#94A3B8" opacity="0.5"/>
+                        <rect x="26" y="36" width="28" height="8" rx="4" fill="#22C55E" opacity="0.15"/>
+                        <circle cx="48" cy="40" r="3" fill="#22C55E" opacity="0.5"/>
+                        <rect x="30" y="38" width="12" height="2" rx="1" fill="#94A3B8" opacity="0.5"/>
+                        <rect x="18" y="48" width="14" height="4" rx="2" fill="#3B82F6" opacity="0.2"/>
+                        <circle cx="60" cy="18" r="10" fill="#F59E0B" opacity="0.9"/>
+                        <text x="60" y="22" text-anchor="middle" fill="white" font-size="10" font-weight="bold">AI</text>
+                    </svg>
+                </div>
+                <h3>اشتراكات ChatGPT خاصة</h3>
+                <p>توفير اشتراكات ChatGPT Plus خاصة للطلاب بأسعار مميزة ودعم فني مستمر.</p>
+                <span class="card-tag">🤖 أسعار خاصة</span>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how" style="background:rgba(27,73,101,0.08)">
+        <div class="section-header reveal">
+            <span class="section-tag">كيف نعمل</span>
+            <h2>ثلاث خطوات فقط</h2>
+            <p>عملية سهلة وسريعة للحصول على خدمتك</p>
+        </div>
+        <div class="steps-container reveal">
+            <div class="step"><div class="step-num">1</div><h4>تواصل معنا</h4><p>أرسل لنا تفاصيل طلبك عبر واتساب</p></div>
+            <div class="step"><div class="step-num">2</div><h4>نحدد السعر</h4><p>نقدم لك عرض سعر مناسب ومدة التسليم</p></div>
+            <div class="step"><div class="step-num">3</div><h4>استلم عملك</h4><p>نسلمك العمل بالجودة المطلوبة في الوقت المحدد</p></div>
+        </div>
+    </section>
+
+    <!-- WHY US -->
+    <section id="why">
+        <div class="section-header reveal">
+            <span class="section-tag">لماذا نحن</span>
+            <h2>مميزاتنا</h2>
+            <p>نلتزم بأعلى معايير الجودة والاحترافية</p>
+        </div>
+        <div class="guarantee-grid reveal">
+            <div class="guarantee-card"><div class="g-icon"><i class="fas fa-shield-halved"></i></div><h4>سرية تامة</h4><p>نحافظ على خصوصيتك وسرية بياناتك بشكل كامل</p></div>
+            <div class="guarantee-card"><div class="g-icon"><i class="fas fa-clock"></i></div><h4>تسليم في الموعد</h4><p>نلتزم بمواعيد التسليم المتفق عليها دائماً</p></div>
+            <div class="guarantee-card"><div class="g-icon"><i class="fas fa-medal"></i></div><h4>جودة عالية</h4><p>أعمال متقنة بأعلى معايير الجودة الأكاديمية</p></div>
+            <div class="guarantee-card"><div class="g-icon"><i class="fas fa-rotate"></i></div><h4>تعديلات مجانية</h4><p>نقدم تعديلات مجانية حتى رضاك التام</p></div>
+            <div class="guarantee-card"><div class="g-icon"><i class="fas fa-tags"></i></div><h4>أسعار مناسبة</h4><p>أسعار تنافسية تناسب ميزانية الطلاب</p></div>
+            <div class="guarantee-card"><div class="g-icon"><i class="fas fa-headset"></i></div><h4>دعم متواصل</h4><p>فريقنا متاح على مدار الساعة لخدمتك</p></div>
+        </div>
+    </section>
+
+    <!-- PAYMENT -->
+    <section id="payment" class="payment-section">
+        <div class="section-header reveal">
+            <span class="section-tag">طرق الدفع</span>
+            <h2>ادفع بالطريقة المناسبة لك</h2>
+            <p>نوفر لك طرق دفع آمنة وسهلة</p>
+        </div>
+        <div class="payment-cards reveal">
+            <div class="payment-card">
+                <img src="data:image/webp;base64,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" alt="بنك فلسطين" class="payment-logo">
+                <h4>بنك فلسطين</h4>
+                <p>التحويل عبر التطبيق البنكي</p>
+            </div>
+            <div class="payment-card">
+                <img src="data:image/jpeg;base64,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" alt="محفظة بال بي" class="payment-logo">
+                <h4>محفظة PalPay</h4>
+                <p>الدفع عبر محفظة بال بي الإلكترونية</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="cta-box reveal">
+            <h2>جاهز تبدأ؟ 🚀</h2>
+            <p>تواصل معنا الآن عبر واتساب واحصل على استشارة مجانية لمشروعك</p>
+            <a href="https://wa.me/970597850956" class="btn-primary" target="_blank" style="font-size:18px;padding:16px 42px"><i class="fab fa-whatsapp"></i> تواصل الآن — 970597850956+</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-logo">
+            <div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>
+            <span>خدمات <span style="color:var(--accent)">طلابية</span></span>
+        </div>
+        <div class="footer-links">
+            <a href="#services">الخدمات</a>
+            <a href="#how">كيف نعمل</a>
+            <a href="#why">لماذا نحن</a>
+            <a href="#payment">طرق الدفع</a>
+            <a href="https://wa.me/970597850956" target="_blank">واتساب</a>
+        </div>
+        <p class="footer-copy">© 2026 خدمات طلابية — جميع الحقوق محفوظة</p>
+    </footer>
+
+</div>
+
+<!-- WhatsApp FAB -->
+<a href="https://wa.me/970597850956" class="whatsapp-fab" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+    <span class="fab-tooltip">تواصل معنا واتساب</span>
+</a>
+
+<script>
+const pe=document.getElementById('particles');for(let i=0;i<30;i++){const p=document.createElement('div');p.className='particle';p.style.left=Math.random()*100+'%';p.style.animationDuration=(8+Math.random()*15)+'s';p.style.animationDelay=Math.random()*10+'s';p.style.width=p.style.height=(2+Math.random()*3)+'px';pe.appendChild(p)}
+window.addEventListener('scroll',()=>{document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50)});
+function toggleMenu(){document.getElementById('mobileNav').classList.toggle('show')}
+const reveals=document.querySelectorAll('.reveal');const obs=new IntersectionObserver(e=>{e.forEach((en,i)=>{if(en.isIntersecting){setTimeout(()=>en.target.classList.add('visible'),i*100);obs.unobserve(en.target)}})},{threshold:0.1});reveals.forEach(el=>obs.observe(el));
+const counters=document.querySelectorAll('.stat-number');const co=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting){const el=en.target;const t=parseInt(el.dataset.count);let c=0;const s=Math.ceil(t/50);const ti=setInterval(()=>{c+=s;if(c>=t){el.textContent=t+'+';clearInterval(ti)}else{el.textContent=c+'+'}},30);co.unobserve(el)}})},{threshold:0.5});counters.forEach(el=>co.observe(el));
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})})});
+</script>
+
+</body>
+</html>
